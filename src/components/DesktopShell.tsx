@@ -13,6 +13,12 @@ import {
   Download,
   FileText,
   Command,
+  Activity,
+  Award,
+  ShieldCheck,
+  Brain,
+  ExternalLink,
+  MapPin,
 } from "lucide-react";
 import { WindowFrame } from "./WindowFrame";
 import { ProjectsApp } from "./apps/ProjectsApp";
@@ -44,10 +50,10 @@ export const DesktopShell = () => {
       id: "projects",
       title: "Featured Projects (3D Deck)",
       icon: <FolderKanban size={15} className="text-accent-cyan" />,
-      isOpen: true, // Default open on load!
+      isOpen: false, // Default closed so widgets are visible!
       isMinimized: false,
       isMaximized: false,
-      zIndex: 10,
+      zIndex: 1,
     },
     research: {
       id: "research",
@@ -129,7 +135,7 @@ export const DesktopShell = () => {
     setHighestZIndex(nextZ);
     setWindows((prev) => ({
       ...prev,
-      [id]: { ...prev[id], zIndex: nextZ, isMinimized: false },
+      [id]: { ...prev[id], isOpen: true, zIndex: nextZ, isMinimized: false },
     }));
   };
 
@@ -212,7 +218,6 @@ export const DesktopShell = () => {
 
         {/* Right Side: Command Search, Telemetry, & Clock */}
         <div className="flex items-center gap-3">
-          {/* Command Search Bar Trigger */}
           <button
             onClick={() => setIsCommandPaletteOpen(true)}
             className="flex items-center gap-2 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-gray-200 text-[11px] font-mono border border-white/10 transition-colors"
@@ -225,7 +230,6 @@ export const DesktopShell = () => {
             </span>
           </button>
 
-          {/* Download Resume Quick Button */}
           <button
             onClick={downloadResume}
             className="hidden sm:flex items-center gap-1.5 px-2.5 py-1 rounded bg-accent-emerald/20 hover:bg-accent-emerald/30 text-accent-emerald text-[11px] font-mono border border-accent-emerald/40 transition-colors font-semibold"
@@ -261,81 +265,249 @@ export const DesktopShell = () => {
         </div>
       </div>
 
-      {/* MAIN DESKTOP CANVAS */}
-      <div className="w-full h-full pt-10 pb-20 px-6 flex flex-col justify-between relative z-10">
+      {/* MAIN DESKTOP CANVAS WITH MULTI-WIDGET DASHBOARD */}
+      <div className="w-full h-full pt-10 pb-16 px-4 md:px-8 overflow-y-auto relative z-10">
         
-        {/* Top Desktop Watermark / Intro Banner */}
-        <div className="flex flex-col items-start justify-start max-w-xl text-left pt-2 pointer-events-auto">
+        {/* DESKTOP WIDGETS GRID */}
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 pt-2">
+          
+          {/* Widget 1: Profile & Hero Banner */}
           <motion.div
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 15 }}
             animate={{ opacity: 1, y: 0 }}
-            className="glass-panel p-4 rounded-2xl border border-white/10 max-w-md bg-black/40 backdrop-blur-md"
+            className="md:col-span-2 glass-panel p-5 rounded-2xl border border-accent-cyan/30 bg-gradient-to-br from-cyan-950/20 via-surface/80 to-purple-950/20 flex flex-col justify-between"
           >
-            <span className="text-[11px] font-mono text-accent-cyan uppercase tracking-wider block font-semibold mb-1">
-              // Portfolio Environment
-            </span>
-            <h1 className="text-2xl md:text-3xl font-bold text-white tracking-tight mb-1">
-              ARIF MUHAMMED
-            </h1>
-            <p className="text-xs text-gray-300 font-mono leading-relaxed mb-3">
-              Multi-Agent AI & Systems Engineer • M.Tech AI @ Alliance Univ • 3x IEEE Author
-            </p>
-            <div className="flex flex-wrap gap-2">
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="text-[11px] font-mono text-accent-cyan uppercase tracking-wider font-semibold">
+                  // Portfolio Environment
+                </span>
+                <span className="px-2.5 py-0.5 rounded-full bg-accent-emerald/20 border border-accent-emerald/40 text-accent-emerald text-[10px] font-mono">
+                  OPEN TO ROLES
+                </span>
+              </div>
+              <h1 className="text-3xl md:text-4xl font-bold text-white tracking-tight mb-2">
+                ARIF MUHAMMED
+              </h1>
+              <p className="text-xs text-gray-300 font-mono leading-relaxed mb-4">
+                Multi-Agent AI & Systems Engineer • M.Tech in AI & Data Science @ Alliance University • 3x IEEE Research Author
+              </p>
+            </div>
+
+            <div className="flex flex-wrap gap-2.5 pt-2 border-t border-white/10">
               <button
                 onClick={() => bringToFront("projects")}
-                className="px-3 py-1.5 rounded-lg bg-accent-cyan/20 border border-accent-cyan/40 text-accent-cyan text-xs font-mono font-bold hover:bg-accent-cyan/30 transition-all"
+                className="px-4 py-2 rounded-xl bg-accent-cyan/20 border border-accent-cyan/40 text-accent-cyan text-xs font-mono font-bold hover:bg-accent-cyan/30 transition-all flex items-center gap-1.5"
               >
-                Launch 3D Projects
+                <FolderKanban size={14} /> Launch 3D Projects
+              </button>
+              <button
+                onClick={() => bringToFront("research")}
+                className="px-4 py-2 rounded-xl bg-accent-purple/20 border border-accent-purple/40 text-accent-purple text-xs font-mono font-bold hover:bg-accent-purple/30 transition-all flex items-center gap-1.5"
+              >
+                <BookOpen size={14} /> IEEE Papers
               </button>
               <button
                 onClick={downloadResume}
-                className="px-3 py-1.5 rounded-lg bg-accent-emerald/20 border border-accent-emerald/40 text-accent-emerald text-xs font-mono font-bold hover:bg-accent-emerald/30 transition-all flex items-center gap-1.5"
+                className="px-4 py-2 rounded-xl bg-accent-emerald/20 border border-accent-emerald/40 text-accent-emerald text-xs font-mono font-bold hover:bg-accent-emerald/30 transition-all flex items-center gap-1.5"
               >
-                <Download size={13} /> Download Resume
+                <Download size={14} /> Resume PDF
               </button>
             </div>
           </motion.div>
+
+          {/* Widget 2: Live AI Telemetry & Status Monitor */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="glass-panel p-5 rounded-2xl border border-accent-emerald/30 bg-gradient-to-br from-emerald-950/20 via-surface/80 to-slate-900/60 flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center gap-2 mb-3">
+                <Activity size={18} className="text-accent-emerald" />
+                <h3 className="text-sm font-bold text-white font-mono">System Telemetry</h3>
+              </div>
+
+              <div className="space-y-2 text-xs font-mono">
+                <div className="flex items-center justify-between border-b border-white/5 pb-1.5">
+                  <span className="text-gray-400">Agent DAG</span>
+                  <span className="text-accent-emerald font-bold">LangGraph [ONLINE]</span>
+                </div>
+                <div className="flex items-center justify-between border-b border-white/5 pb-1.5">
+                  <span className="text-gray-400">Vision Model</span>
+                  <span className="text-accent-cyan font-bold">Gemini 2.0 [READY]</span>
+                </div>
+                <div className="flex items-center justify-between border-b border-white/5 pb-1.5">
+                  <span className="text-gray-400">Vector Store</span>
+                  <span className="text-accent-purple font-bold">ChromaDB [ACTIVE]</span>
+                </div>
+                <div className="flex items-center justify-between">
+                  <span className="text-gray-400">Location</span>
+                  <span className="text-white font-bold flex items-center gap-1">
+                    <MapPin size={11} className="text-accent-rose" /> Bengaluru / Kerala
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="pt-3 border-t border-white/10 flex items-center justify-between text-[11px] font-mono text-gray-400">
+              <span>Ping: 18ms</span>
+              <span className="text-accent-emerald flex items-center gap-1">
+                <span className="w-2 h-2 rounded-full bg-accent-emerald animate-pulse" /> 100% Operational
+              </span>
+            </div>
+          </motion.div>
+
+          {/* Widget 3: Desktop Shortcuts App Dock Side Panel */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.15 }}
+            className="glass-panel p-5 rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900/80 to-slate-950/80 flex flex-col justify-between"
+          >
+            <div>
+              <h3 className="text-xs font-mono font-bold text-gray-400 uppercase tracking-wider mb-3">
+                // System Applications
+              </h3>
+              <div className="grid grid-cols-3 gap-2">
+                {[
+                  { id: "projects", label: "Projects", icon: FolderKanban, color: "text-accent-cyan" },
+                  { id: "research", label: "Research", icon: BookOpen, color: "text-accent-purple" },
+                  { id: "skills", label: "Skills", icon: Cpu, color: "text-accent-emerald" },
+                  { id: "terminal", label: "Terminal", icon: Terminal, color: "text-accent-amber" },
+                  { id: "contact", label: "Contact", icon: Mail, color: "text-accent-rose" },
+                ].map((app) => (
+                  <button
+                    key={app.id}
+                    onClick={() => bringToFront(app.id)}
+                    className="p-2 rounded-xl bg-black/40 border border-white/10 hover:border-white/30 flex flex-col items-center gap-1 transition-all hover:scale-105"
+                  >
+                    <app.icon className={app.color} size={18} />
+                    <span className="text-[10px] font-mono text-gray-300">{app.label}</span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <button
+              onClick={downloadResume}
+              className="mt-3 w-full py-2 rounded-xl bg-accent-emerald/10 hover:bg-accent-emerald/20 border border-accent-emerald/30 text-accent-emerald text-xs font-mono font-bold flex items-center justify-center gap-1.5 transition-all"
+            >
+              <FileText size={14} /> Resume.pdf
+            </button>
+          </motion.div>
+
+          {/* Widget 4: IEEE Research Spotlight Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="md:col-span-2 glass-panel p-5 rounded-2xl border border-accent-purple/30 bg-gradient-to-br from-purple-950/20 via-surface/80 to-slate-900/60 flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <div className="flex items-center gap-2">
+                  <Award size={18} className="text-accent-amber" />
+                  <span className="text-xs font-mono font-bold text-white">IEEE Research Spotlight</span>
+                </div>
+                <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-accent-purple/20 text-accent-purple border border-accent-purple/40">
+                  IEEE ICDBS 2026
+                </span>
+              </div>
+
+              <h4 className="text-base font-bold text-white mb-1.5">
+                Executable Risk Assessment: A Multi-Modal Approach to Autonomous Security Operations
+              </h4>
+              <p className="text-xs text-gray-300 leading-relaxed font-sans mb-3">
+                Combines vision-language models & vulnerability heuristics for real-time autonomous security risk scoring.
+              </p>
+            </div>
+
+            <div className="flex items-center justify-between pt-2 border-t border-white/10">
+              <span className="text-[11px] font-mono text-gray-400">
+                Authors: A. Muhammed, V. Vivek, Deepesh
+              </span>
+              <button
+                onClick={() => bringToFront("research")}
+                className="px-3 py-1 rounded-lg bg-accent-purple/20 text-accent-purple border border-accent-purple/40 text-xs font-mono font-bold flex items-center gap-1 hover:bg-accent-purple/30 transition-all"
+              >
+                Explore 3 Papers <ExternalLink size={12} />
+              </button>
+            </div>
+          </motion.div>
+
+          {/* Widget 5: Technical Stack Matrix Card */}
+          <motion.div
+            initial={{ opacity: 0, y: 15 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.25 }}
+            className="md:col-span-2 glass-panel p-5 rounded-2xl border border-accent-cyan/30 bg-gradient-to-br from-cyan-950/20 via-surface/80 to-slate-900/60 flex flex-col justify-between"
+          >
+            <div>
+              <div className="flex items-center justify-between gap-2 mb-3">
+                <div className="flex items-center gap-2">
+                  <Brain size={18} className="text-accent-cyan" />
+                  <span className="text-xs font-mono font-bold text-white">Core Technology Stack</span>
+                </div>
+                <span className="text-[10px] font-mono text-accent-cyan bg-accent-cyan/10 px-2 py-0.5 rounded border border-accent-cyan/30">
+                  5x Certified
+                </span>
+              </div>
+
+              <div className="flex flex-wrap gap-1.5 mb-3">
+                {[
+                  "LangGraph Multi-Agent",
+                  "Gemini 2.0 Vision",
+                  "FastAPI",
+                  "ChromaDB RAG",
+                  "Python",
+                  "TypeScript",
+                  "PyTorch",
+                  "Oracle OCI Cloud",
+                  "Azure AI",
+                  "AWS Kinesis",
+                ].map((tech, i) => (
+                  <span key={i} className="px-2.5 py-1 rounded bg-black/40 border border-white/10 text-xs font-mono text-gray-200">
+                    {tech}
+                  </span>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between pt-2 border-t border-white/10">
+              <span className="text-[11px] font-mono text-accent-emerald flex items-center gap-1">
+                <ShieldCheck size={13} /> Oracle OCI & Azure AI Certified
+              </span>
+              <button
+                onClick={() => bringToFront("skills")}
+                className="px-3 py-1 rounded-lg bg-accent-cyan/20 text-accent-cyan border border-accent-cyan/40 text-xs font-mono font-bold hover:bg-accent-cyan/30 transition-all"
+              >
+                View Full Stack
+              </button>
+            </div>
+          </motion.div>
+
         </div>
 
-        {/* DESKTOP SHORTCUT ICONS (Right Side Grid) */}
-        <div className="absolute top-14 right-6 flex flex-col gap-4 items-end">
-          {[
-            { id: "projects", label: "Projects.app", icon: FolderKanban, color: "text-accent-cyan" },
-            { id: "research", label: "Research.app", icon: BookOpen, color: "text-accent-purple" },
-            { id: "skills", label: "Skills.app", icon: Cpu, color: "text-accent-emerald" },
-            { id: "terminal", label: "Terminal.app", icon: Terminal, color: "text-accent-amber" },
-            { id: "contact", label: "Contact.app", icon: Mail, color: "text-accent-rose" },
-          ].map((app) => (
-            <motion.button
-              key={app.id}
-              whileHover={{ scale: 1.08 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => toggleWindow(app.id)}
-              className="flex flex-col items-center gap-1 group cursor-pointer"
-            >
-              <div className="w-12 h-12 rounded-2xl glass-panel border border-white/15 flex items-center justify-center shadow-lg group-hover:border-accent-cyan/50 transition-all group-hover:shadow-[0_0_20px_rgba(0,240,255,0.3)] bg-surface/80">
-                <app.icon className={`${app.color} group-hover:scale-110 transition-transform`} size={22} />
-              </div>
-              <span className="text-[11px] font-mono text-gray-300 bg-black/60 px-2 py-0.5 rounded border border-white/10 group-hover:text-white">
-                {app.label}
-              </span>
-            </motion.button>
-          ))}
-
-          {/* Desktop Shortcut for Resume.pdf */}
-          <motion.button
-            whileHover={{ scale: 1.08 }}
-            whileTap={{ scale: 0.95 }}
-            onClick={downloadResume}
-            className="flex flex-col items-center gap-1 group cursor-pointer mt-2"
-          >
-            <div className="w-12 h-12 rounded-2xl glass-panel border border-accent-emerald/30 flex items-center justify-center shadow-lg group-hover:border-accent-emerald transition-all group-hover:shadow-[0_0_20px_rgba(16,185,129,0.4)] bg-emerald-950/40">
-              <FileText className="text-accent-emerald group-hover:scale-110 transition-transform" size={22} />
+        {/* BOTTOM LIVE MARQUEE TELEMETRY TICKER STRIP */}
+        <div className="max-w-6xl mx-auto mt-4 p-2.5 rounded-xl glass-panel border border-white/10 bg-black/60 overflow-hidden flex items-center gap-3 text-xs font-mono">
+          <span className="text-accent-emerald font-bold shrink-0 flex items-center gap-1.5 px-2 py-0.5 rounded bg-accent-emerald/10 border border-accent-emerald/30">
+            <span className="w-2 h-2 rounded-full bg-accent-emerald animate-pulse" /> LIVE TELEMETRY
+          </span>
+          <div className="overflow-hidden whitespace-nowrap w-full">
+            <div className="inline-block animate-[marquee_20s_linear_infinite] space-x-8 text-gray-300">
+              <span>🚀 LangGraph Multi-Agent Startup OS [Active]</span>
+              <span>•</span>
+              <span>🛡️ Guardian Angel AI Emergency Dispatch [Online]</span>
+              <span>•</span>
+              <span>📄 3x IEEE Research Publications [Verified]</span>
+              <span>•</span>
+              <span>⚡ EV Charging Analytics Dashboard [Streamlit GIS]</span>
+              <span>•</span>
+              <span>🏆 Oracle OCI Data Science & GenAI Certified</span>
             </div>
-            <span className="text-[11px] font-mono text-accent-emerald bg-black/60 px-2 py-0.5 rounded border border-accent-emerald/30 font-semibold">
-              Resume.pdf
-            </span>
-          </motion.button>
+          </div>
         </div>
 
         {/* WINDOW RENDERINGS */}
