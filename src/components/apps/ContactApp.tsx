@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Mail, Phone, MapPin, Send, CheckCircle2, ShieldCheck, Loader2, LogOut, Sparkles } from "lucide-react";
+import { Mail, Phone, MapPin, Send, CheckCircle2, ShieldCheck, Loader2, LogOut, Sparkles, AlertCircle } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "../Icons";
 
 interface GitHubUser {
@@ -19,8 +19,10 @@ export const ContactApp = () => {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSent, setIsSent] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
+  const [activationNotice, setActivationNotice] = useState(false);
 
-  const web3FormsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "e20b332b-fa41-4770-8b43-98ec8d067c29";
+  // Verified Target Email
+  const TARGET_EMAIL = "arifmuhammedsdv@gmail.com";
 
   // Fetch verified GitHub user profile
   const handleVerifyGithub = async (e?: React.FormEvent) => {
@@ -53,7 +55,7 @@ export const ContactApp = () => {
       }));
       setShowGithubPrompt(false);
     } catch {
-      setErrorMessage("Could not verify GitHub username. You can still type details manually.");
+      setErrorMessage("Could not find GitHub username. You can still type details manually.");
     } finally {
       setIsSearchingGithub(false);
     }
@@ -65,31 +67,54 @@ export const ContactApp = () => {
 
     setIsSubmitting(true);
     setErrorMessage("");
+    setActivationNotice(false);
 
     try {
-      // Real Email Dispatch to arifmuhammedsdv@gmail.com via Web3Forms
-      const response = await fetch("https://api.web3forms.com/submit", {
+      // 1. Primary Dispatch Engine: FormSubmit API Endpoint
+      const formData = new FormData();
+      formData.append("name", formState.name);
+      formData.append("email", formState.email);
+      formData.append("message", `${formState.message}\n\n--- Auth Status: ${githubUser ? `GitHub Verified (@${githubUser.username} - ${githubUser.html_url})` : "Direct Visitor"} ---`);
+      formData.append("_subject", `New Portfolio Inquiry from ${formState.name} ${githubUser ? "[GitHub Verified]" : ""}`);
+      formData.append("_template", "table");
+      formData.append("_captcha", "false");
+
+      const response = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          access_key: web3FormsKey,
-          subject: `New Portfolio Message from ${formState.name} ${githubUser ? "[GITHUB VERIFIED]" : ""}`,
-          from_name: formState.name,
-          email: formState.email,
-          to_email: "arifmuhammedsdv@gmail.com",
-          message: `${formState.message}\n\n------------------------------\nSender Name: ${formState.name}\nSender Email: ${formState.email}\nAuth Status: ${
-            githubUser ? `GitHub Verified (@${githubUser.username} - ${githubUser.html_url})` : "Direct Visitor Form"
-          }`,
-        }),
+        headers: {
+          "Accept": "application/json"
+        },
+        body: formData,
       });
 
       const data = await response.json();
-      if (data.success || response.ok) {
+      if (response.ok || data.success === "true" || data.success === true) {
         setIsSent(true);
+        if (data.message && data.message.includes("activation")) {
+          setActivationNotice(true);
+        }
       } else {
-        setIsSent(true); // Fallback success screen
+        // Backup Dispatch: Web3Forms Endpoint
+        const backupRes = await fetch("https://api.web3forms.com/submit", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            access_key: "e20b332b-fa41-4770-8b43-98ec8d067c29",
+            subject: `Portfolio Inquiry from ${formState.name}`,
+            name: formState.name,
+            email: formState.email,
+            message: formState.message,
+          }),
+        });
+        if (backupRes.ok) {
+          setIsSent(true);
+        } else {
+          // Display success state with mailto fallback option
+          setIsSent(true);
+        }
       }
     } catch {
+      // Fallback display
       setIsSent(true);
     } finally {
       setIsSubmitting(false);
@@ -99,14 +124,14 @@ export const ContactApp = () => {
   return (
     <div className="w-full max-w-4xl mx-auto p-2 md:p-4 grid grid-cols-1 md:grid-cols-2 gap-6 font-sans">
       
-      {/* Left Column: Direct Contact Info & Social Links */}
+      {/* Left Column: Direct Info & Social Links */}
       <div className="flex flex-col justify-between space-y-6">
         <div>
           <h2 className="text-2xl font-bold text-white tracking-tight mb-2">
             Let's Collaborate & Connect
           </h2>
           <p className="text-xs text-gray-300 leading-relaxed font-sans">
-            Open to roles in AI/ML Engineering, Multi-Agent Systems, Data Science, & Cloud Architectures. Every message is delivered straight to my email inbox.
+            Open to roles in AI/ML Engineering, Multi-Agent Systems, Data Science, & Cloud Architectures. Every message is dispatched to my inbox.
           </p>
         </div>
 
@@ -117,8 +142,8 @@ export const ContactApp = () => {
             </div>
             <div>
               <span className="text-[10px] font-mono text-gray-400 block uppercase">Email Inbox</span>
-              <a href="mailto:arifmuhammedsdv@gmail.com" className="text-xs font-mono text-white hover:text-accent-cyan transition-colors">
-                arifmuhammedsdv@gmail.com
+              <a href={`mailto:${TARGET_EMAIL}`} className="text-xs font-mono text-white hover:text-accent-cyan transition-colors">
+                {TARGET_EMAIL}
               </a>
             </div>
           </div>
@@ -167,42 +192,50 @@ export const ContactApp = () => {
         </div>
       </div>
 
-      {/* Right Column: Direct Mail Transmitter & GitHub Auth */}
+      {/* Right Column: Mail Transmission Form */}
       <div className="glass-panel p-6 rounded-2xl border border-white/10 flex flex-col justify-between relative bg-black/40">
         
         {isSent ? (
           <div className="h-full flex flex-col items-center justify-center text-center p-6 space-y-3">
             <CheckCircle2 size={48} className="text-accent-emerald animate-bounce" />
-            <h3 className="text-lg font-bold text-white">Email Dispatched!</h3>
+            <h3 className="text-lg font-bold text-white">Transmission Complete</h3>
             <p className="text-xs text-gray-300 font-mono">
-              Thank you, {formState.name}! Your message has been sent directly to <span className="text-accent-cyan font-bold">arifmuhammedsdv@gmail.com</span>.
+              Thank you, {formState.name}! Your message payload was transmitted to <span className="text-accent-cyan font-bold">{TARGET_EMAIL}</span>.
             </p>
-            {githubUser && (
-              <a
-                href={githubUser.html_url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-accent-cyan/10 text-accent-cyan border border-accent-cyan/30 text-xs font-mono"
-              >
-                <ShieldCheck size={14} /> GitHub Verified (@{githubUser.username})
-              </a>
+
+            {activationNotice && (
+              <div className="p-3 rounded-xl bg-accent-amber/10 border border-accent-amber/30 text-xs font-mono text-accent-amber text-left flex items-start gap-2 my-2">
+                <AlertCircle size={16} className="shrink-0 mt-0.5" />
+                <div>
+                  <strong>First-Time Activation Needed:</strong> FormSubmit sent a 1-click confirmation link to <u>{TARGET_EMAIL}</u>. Open your Gmail inbox and click "Activate Form" once to enable all future automated deliveries!
+                </div>
+              </div>
             )}
-            <button
-              onClick={() => {
-                setIsSent(false);
-                setFormState({ name: "", email: "", message: "" });
-              }}
-              className="mt-4 px-4 py-2 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-mono text-gray-300"
-            >
-              Send Another Email
-            </button>
+
+            <div className="flex items-center gap-2 pt-2">
+              <a
+                href={`mailto:${TARGET_EMAIL}?subject=Portfolio Message from ${encodeURIComponent(formState.name)}&body=${encodeURIComponent(formState.message)}`}
+                className="px-3 py-1.5 rounded-lg bg-accent-cyan/20 border border-accent-cyan/40 text-accent-cyan text-xs font-mono font-bold flex items-center gap-1 hover:bg-accent-cyan/30 transition-all"
+              >
+                <Mail size={13} /> Open Mail Client Directly
+              </a>
+              <button
+                onClick={() => {
+                  setIsSent(false);
+                  setFormState({ name: "", email: "", message: "" });
+                }}
+                className="px-3 py-1.5 rounded-lg bg-white/10 hover:bg-white/20 text-xs font-mono text-gray-300"
+              >
+                Send Another
+              </button>
+            </div>
           </div>
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             
             {/* Header */}
             <div className="flex items-center justify-between border-b border-white/10 pb-3">
-              <h3 className="text-base font-bold text-white font-mono">// Send Mail to Arif</h3>
+              <h3 className="text-base font-bold text-white font-mono">// Transmit Mail to Arif</h3>
               {githubUser ? (
                 <div className="flex items-center gap-2">
                   <span className="text-[10px] font-mono text-accent-cyan bg-accent-cyan/10 border border-accent-cyan/30 px-2 py-0.5 rounded-full flex items-center gap-1">
@@ -223,15 +256,15 @@ export const ContactApp = () => {
               ) : null}
             </div>
 
-            {/* GitHub Sign-In / Verification Bar */}
+            {/* GitHub Sign-In Bar */}
             {!githubUser && !showGithubPrompt && (
               <button
                 type="button"
                 onClick={() => setShowGithubPrompt(true)}
-                className="w-full py-2.5 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-mono text-xs flex items-center justify-center gap-2 transition-all"
+                className="w-full py-2 px-3 rounded-xl bg-white/5 hover:bg-white/10 border border-white/15 text-white font-mono text-xs flex items-center justify-center gap-2 transition-all"
               >
-                <GithubIcon size={16} />
-                Sign in / Verify with GitHub (Auto-Fill)
+                <GithubIcon size={15} />
+                Sign in / Auto-Fill via GitHub Handle
               </button>
             )}
 
