@@ -70,7 +70,7 @@ export const CommandPalette = ({ isOpen, onClose, onSelectApp }: CommandPaletteP
       id: "app-skills",
       category: "Applications",
       title: "Skills.app",
-      subtitle: "Browse AI/ML stack, Cloud certifications (OCI, Azure), & Education",
+      subtitle: "Browse AI/ML stack, Cloud certifications (OCI, Azure), TCS iON NQT-IT (71.10%), & Education",
       icon: <Cpu size={16} className="text-accent-emerald" />,
       action: () => {
         onSelectApp("skills");

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Brain, Cpu, Database, ShieldCheck, GraduationCap, Code2 } from "lucide-react";
+import { Brain, Cpu, Database, ShieldCheck, GraduationCap, Code2, Award } from "lucide-react";
 
 export const SkillsApp = () => {
   const containerVariants = {
@@ -200,6 +200,103 @@ export const SkillsApp = () => {
               <p className="text-xs text-gray-400 font-sans">Amal Jyothi College, APJ Abdul Kalam Technological Univ (2019–2023)</p>
             </div>
           </div>
+        </motion.div>
+
+        {/* Card 6: TCS iON NQT - IT Scorecard */}
+        <motion.div
+          variants={itemVariants}
+          className="md:col-span-3 glass-panel p-5 rounded-2xl border border-accent-cyan/30 bg-gradient-to-br from-slate-900/80 via-cyan-950/20 to-emerald-950/20"
+        >
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4 pb-3 border-b border-white/10">
+            <div className="flex items-center gap-2.5">
+              <div className="p-2 rounded-xl bg-accent-cyan/10 border border-accent-cyan/30 text-accent-cyan">
+                <Award size={20} />
+              </div>
+              <div>
+                <h3 className="text-lg font-bold text-white">TCS iON NQT – IT</h3>
+                <p className="text-[11px] font-mono text-gray-400">
+                  Nov 2026 • Issued 3 Dec 2026 • Valid 2 Years • Language: Python
+                </p>
+              </div>
+            </div>
+            <div className="flex items-center gap-2">
+              <span className="px-3 py-1 rounded-full bg-accent-emerald/20 border border-accent-emerald/40 text-accent-emerald text-xs font-mono font-bold">
+                2133.10 / 3000 • 71.10%
+              </span>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            {[
+              {
+                label: "Verbal Ability (Part A)",
+                score: "552.70 / 600",
+                pct: 92.12,
+                barColor: "bg-accent-emerald",
+                textColor: "text-accent-emerald",
+              },
+              {
+                label: "Programming – Python (Hands-On)",
+                score: "442.84 / 600",
+                pct: 73.81,
+                barColor: "bg-accent-cyan",
+                textColor: "text-accent-cyan",
+              },
+              {
+                label: "Foundation Total (Part A)",
+                score: "1293.54 / 1800",
+                pct: 71.86,
+                barColor: "bg-accent-purple",
+                textColor: "text-accent-purple",
+              },
+              {
+                label: "Advanced Quant & Reasoning (Part B)",
+                score: "396.72 / 600",
+                pct: 66.12,
+                barColor: "bg-accent-amber",
+                textColor: "text-accent-amber",
+              },
+              {
+                label: "Reasoning Ability (Part A)",
+                score: "378.74 / 600",
+                pct: 63.12,
+                barColor: "bg-accent-purple",
+                textColor: "text-gray-200",
+              },
+              {
+                label: "Numerical Ability (Part A)",
+                score: "362.10 / 600",
+                pct: 60.35,
+                barColor: "bg-accent-cyan",
+                textColor: "text-gray-200",
+              },
+            ].map((item, i) => (
+              <div
+                key={i}
+                className="p-3 rounded-xl bg-black/40 border border-white/10 hover:border-white/25 transition-colors space-y-2"
+              >
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="text-gray-300 font-sans font-medium">{item.label}</span>
+                  <span className={`font-mono font-bold whitespace-nowrap ${item.textColor}`}>
+                    {item.pct.toFixed(2)}%
+                  </span>
+                </div>
+                <div className="w-full h-1.5 rounded-full bg-white/10 overflow-hidden">
+                  <div
+                    className={`h-full rounded-full ${item.barColor}`}
+                    style={{ width: `${item.pct}%` }}
+                  />
+                </div>
+                <div className="text-[10px] font-mono text-gray-400">
+                  Scaled Score: {item.score}
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <p className="mt-3 text-[10px] font-mono text-gray-500">
+            Note: Raw scores normalized and converted to scaled scores. Registration number omitted for privacy.
+          </p>
         </motion.div>
 
       </motion.div>

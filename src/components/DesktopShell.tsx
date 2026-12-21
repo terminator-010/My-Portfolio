@@ -450,9 +450,14 @@ export const DesktopShell = () => {
                   <Brain size={18} className="text-accent-cyan" />
                   <span className="text-xs font-mono font-bold text-white">Core Technology Stack</span>
                 </div>
-                <span className="text-[10px] font-mono text-accent-cyan bg-accent-cyan/10 px-2 py-0.5 rounded border border-accent-cyan/30">
-                  5x Certified
-                </span>
+                <div className="flex items-center gap-1.5">
+                  <span className="text-[10px] font-mono text-accent-emerald bg-accent-emerald/10 px-2 py-0.5 rounded border border-accent-emerald/30">
+                    TCS NQT-IT: 71.1%
+                  </span>
+                  <span className="text-[10px] font-mono text-accent-cyan bg-accent-cyan/10 px-2 py-0.5 rounded border border-accent-cyan/30">
+                    5x Certified
+                  </span>
+                </div>
               </div>
 
               <div className="flex flex-wrap gap-1.5 mb-3">
@@ -506,6 +511,8 @@ export const DesktopShell = () => {
               <span>⚡ EV Charging Analytics Dashboard [Streamlit GIS]</span>
               <span>•</span>
               <span>🏆 Oracle OCI Data Science & GenAI Certified</span>
+              <span>•</span>
+              <span>📊 TCS iON NQT-IT (Nov 2026): 71.10% • Python 73.81% • Verbal 92.12%</span>
             </div>
           </div>
         </div>

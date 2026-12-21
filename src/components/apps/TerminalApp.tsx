@@ -106,6 +106,7 @@ export const TerminalApp = () => {
               <p><span className="text-accent-cyan">AI/ML:</span> LangGraph, Gemini 2.0 Vision, ChromaDB, FastAPI, PyTorch, TensorFlow, Computer Vision</p>
               <p><span className="text-accent-emerald">Languages:</span> Python, TypeScript, JavaScript, SQL, C/C++</p>
               <p><span className="text-accent-amber">Certs:</span> Oracle OCI Data Science, GenAI Professional, Azure AI Fundamentals</p>
+              <p><span className="text-accent-purple">TCS NQT-IT:</span> 71.10% (2133.10/3000) | Python: 73.81% | Verbal: 92.12% (Nov 2026)</p>
             </div>
           ),
           type: "output",
