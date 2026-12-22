@@ -76,11 +76,14 @@ export const TerminalApp = () => {
         newLogs.push({
           output: (
             <div className="text-xs font-mono space-y-1">
-              <p className="text-accent-emerald">[1] Guardian Angel AI - Emergency Child Safety (Gemini 2.0 Vision + Supabase)</p>
-              <p className="text-accent-purple">[2] Founder AI - Multi-Agent Startup OS (LangGraph + ChromaDB + FastAPI)</p>
-              <p className="text-accent-rose">[3] Autonomous Vulnerability Detection - GNNs & Transformers (PyTorch + 10k+ CVEs)</p>
-              <p className="text-accent-cyan">[4] EV Charging Station Dashboard (Streamlit + Folium GIS + Plotly)</p>
-              <p className="text-accent-amber">[5] Secure Space - Cloud Surveillance (AWS Kinesis + OpenCV + Raspberry Pi)</p>
+              <p className="text-accent-emerald">[1] Guardian Angel AI - Emergency Platform (Gemini 2.0 Vision + Supabase RLS)</p>
+              <p className="text-accent-purple">[2] Founder AI - 10-Agent Startup OS (LangGraph + FastAPI + ReportLab)</p>
+              <p className="text-accent-cyan">[3] Document Q&A RAG Pipeline (LangChain + ChromaDB + Gemini 2.5 Flash)</p>
+              <p className="text-accent-cyan">[4] Skill-to-Career Mapping Agent (LangChain + Tavily + JSearch API)</p>
+              <p className="text-accent-rose">[5] Autonomous Vulnerability Detection - GNNs & Transformers (Docker on Render)</p>
+              <p className="text-accent-amber">[6] LLM Tooling, CrewAI & Gemma-3 LoRA Lab (Unsloth + PEFT + Groq)</p>
+              <p className="text-gray-300">[7] EV Charging Station Dashboard (Streamlit + Folium GIS + Plotly)</p>
+              <p className="text-accent-amber">[8] Secure Space - Intruder Detection (AWS Lambda + Rekognition + SNS/S3)</p>
             </div>
           ),
           type: "output",
@@ -120,9 +123,9 @@ export const TerminalApp = () => {
         newLogs.push({
           output: (
             <div className="text-xs font-mono text-gray-300 space-y-1">
-              <p><span className="text-accent-cyan">AI/ML:</span> LangGraph, Gemini 2.0 Vision, ChromaDB, FastAPI, PyTorch, TensorFlow, OpenCV</p>
-              <p><span className="text-accent-emerald">Languages & Web:</span> Python, TypeScript, JavaScript, SQL, C/C++, Java, WebSockets, CI/CD</p>
-              <p><span className="text-accent-amber">Certs:</span> Oracle OCI Data Science, GenAI Professional, Azure AI Fundamentals</p>
+              <p><span className="text-accent-cyan">AI/LLM:</span> LangGraph, LangChain, CrewAI, ChromaDB RAG, Gemini 2.0/2.5, Llama (Groq), Hugging Face (LoRA/PEFT), PyTorch</p>
+              <p><span className="text-accent-emerald">Backend & Stack:</span> Python, Java, TypeScript, SQL, FastAPI, Spring Boot, Pydantic, Node.js, PostgreSQL, Supabase</p>
+              <p><span className="text-accent-amber">Cloud & Certs:</span> AWS (Lambda, S3, SNS), Docker, Render, Vercel | Oracle OCI GenAI & Data Science, Azure AI</p>
               <p><span className="text-accent-purple">TCS NQT-IT:</span> 71.10% (2133.10/3000) | Python: 73.81% | Verbal: 92.12% (Nov 2026)</p>
             </div>
           ),

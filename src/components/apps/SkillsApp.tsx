@@ -58,16 +58,18 @@ export const SkillsApp = () => {
             </span>
           </div>
 
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+          <div className="grid grid-cols-2 sm:grid-cols-5 gap-2.5">
             {[
               { name: "LangGraph", desc: "Multi-Agent Workflows" },
-              { name: "FastAPI", desc: "Async Python Endpoints" },
-              { name: "Gemini 2.0", desc: "Vision & Multimodal" },
+              { name: "LangChain", desc: "Agents & RAG Tools" },
+              { name: "CrewAI", desc: "Role-Based Agents" },
               { name: "ChromaDB", desc: "Vector DB & RAG" },
-              { name: "PyTorch", desc: "Deep Learning" },
-              { name: "TensorFlow", desc: "Neural Networks" },
-              { name: "Computer Vision", desc: "OpenCV & Face Detect" },
-              { name: "Streamlit", desc: "Interactive AI UIs" },
+              { name: "Gemini 2.0 / 2.5", desc: "Vision & Grounding" },
+              { name: "Llama (Groq)", desc: "Function Calling" },
+              { name: "Hugging Face", desc: "LoRA / PEFT / Unsloth" },
+              { name: "OpenAI GPT", desc: "LLM Applications" },
+              { name: "PyTorch", desc: "Deep Learning & GNNs" },
+              { name: "FastAPI", desc: "Async Python APIs" },
             ].map((skill, i) => (
               <div key={i} className="p-2.5 rounded-xl bg-black/40 border border-white/10 hover:border-accent-cyan/40 transition-colors">
                 <div className="text-xs font-mono font-bold text-white">{skill.name}</div>
@@ -129,9 +131,9 @@ export const SkillsApp = () => {
             </div>
 
             <div>
-              <span className="text-[11px] font-mono text-gray-400 block mb-1">Web & Full Stack:</span>
+              <span className="text-[11px] font-mono text-gray-400 block mb-1">Backend & Full Stack:</span>
               <div className="flex flex-wrap gap-1.5">
-                {["React.js", "Node.js", "Express.js", "WebSockets", "Tailwind CSS", "REST APIs"].map((web, i) => (
+                {["Spring Boot", "FastAPI", "Pydantic", "Node.js", "Express.js", "React.js", "REST APIs", "OOP & MVC"].map((web, i) => (
                   <span key={i} className="px-2.5 py-1 rounded bg-black/40 border border-white/10 text-xs font-mono text-gray-300">
                     {web}
                   </span>
@@ -154,7 +156,7 @@ export const SkillsApp = () => {
             <div>
               <span className="text-[11px] font-mono text-gray-400 block mb-1">Cloud Platforms & DB:</span>
               <div className="flex flex-wrap gap-1.5">
-                {["Oracle Cloud (OCI)", "Azure", "AWS (Kinesis, S3)", "Supabase", "PostgreSQL"].map((db, i) => (
+                {["AWS (Lambda, S3, SNS)", "Oracle Cloud (OCI)", "Azure", "Supabase", "PostgreSQL", "Render", "Vercel"].map((db, i) => (
                   <span key={i} className="px-2.5 py-1 rounded bg-black/40 border border-white/10 text-xs font-mono text-accent-purple">
                     {db}
                   </span>
@@ -163,9 +165,9 @@ export const SkillsApp = () => {
             </div>
 
             <div>
-              <span className="text-[11px] font-mono text-gray-400 block mb-1">GIS & Tools:</span>
+              <span className="text-[11px] font-mono text-gray-400 block mb-1">DevOps, Testing & Tools:</span>
               <div className="flex flex-wrap gap-1.5">
-                {["Docker", "CI/CD", "Git", "GitHub", "Unit Testing", "Agile/Scrum", "Leaflet GIS", "Folium", "Plotly"].map((tool, i) => (
+                {["Docker", "Linux", "CI/CD", "Git", "GitHub", "Automated Testing", "Leaflet GIS"].map((tool, i) => (
                   <span key={i} className="px-2.5 py-1 rounded bg-black/40 border border-white/10 text-xs font-mono text-gray-300">
                     {tool}
                   </span>
@@ -232,8 +234,8 @@ export const SkillsApp = () => {
                 </span>
               </div>
               <ul className="text-xs text-gray-300 space-y-1 list-disc list-inside font-sans">
-                <li>Reviewed and debugged Node.js, Express.js, FastAPI, and PostgreSQL/SQL codebases, enforcing Git workflows and clean architecture.</li>
-                <li>Built automated testing scripts and evaluation pipelines for correctness, edge cases, and runtime efficiency.</li>
+                <li>Built automated Python & Shell test suites and Docker-based runner pipelines validating code for correctness, edge cases, and runtime efficiency.</li>
+                <li>Reviewed and debugged Node.js, Express.js, FastAPI, and PostgreSQL applications, refactoring toward modular architecture and Git branching workflows.</li>
               </ul>
             </div>
 

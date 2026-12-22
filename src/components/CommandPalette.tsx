@@ -125,6 +125,28 @@ export const CommandPalette = ({ isOpen, onClose, onSelectApp }: CommandPaletteP
     },
 
     {
+      id: "proj-rag",
+      category: "Projects",
+      title: "Document Q&A RAG Pipeline",
+      subtitle: "Grounded PDF chatbot (LangChain + ChromaDB + Gemini 2.5 Flash)",
+      icon: <ExternalLink size={16} className="text-accent-cyan" />,
+      action: () => {
+        onSelectApp("projects");
+        onClose();
+      },
+    },
+    {
+      id: "proj-career",
+      category: "Projects",
+      title: "Skill-to-Career Mapping Agent",
+      subtitle: "Tool-calling LangChain agent (Gemini 2.5 Flash + Tavily + JSearch)",
+      icon: <ExternalLink size={16} className="text-accent-emerald" />,
+      action: () => {
+        onSelectApp("projects");
+        onClose();
+      },
+    },
+    {
       id: "proj-vuln",
       category: "Projects",
       title: "Autonomous Vulnerability Detection",

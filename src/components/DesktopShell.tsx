@@ -462,16 +462,18 @@ export const DesktopShell = () => {
 
               <div className="flex flex-wrap gap-1.5 mb-3">
                 {[
-                  "LangGraph Multi-Agent",
-                  "Gemini 2.0 Vision",
-                  "FastAPI",
+                  "LangGraph",
+                  "LangChain",
+                  "CrewAI",
+                  "Gemini 2.5",
                   "ChromaDB RAG",
+                  "FastAPI",
+                  "Spring Boot",
                   "Python",
                   "TypeScript",
                   "PyTorch",
-                  "Oracle OCI Cloud",
-                  "Azure AI",
-                  "AWS Kinesis",
+                  "Docker / Render",
+                  "AWS (Lambda/S3/SNS)",
                 ].map((tech, i) => (
                   <span key={i} className="px-2.5 py-1 rounded bg-black/40 border border-white/10 text-xs font-mono text-gray-200">
                     {tech}
@@ -502,15 +504,17 @@ export const DesktopShell = () => {
           </span>
           <div className="overflow-hidden whitespace-nowrap w-full">
             <div className="inline-block animate-[marquee_20s_linear_infinite] space-x-8 text-gray-300">
-              <span>🚀 LangGraph Multi-Agent Startup OS [Active]</span>
+              <span>🚀 Founder AI: 10-Agent LangGraph Startup OS [Live]</span>
+              <span>•</span>
+              <span>📚 Document Q&A RAG Pipeline (LangChain + ChromaDB)</span>
               <span>•</span>
               <span>🛡️ Guardian Angel AI Emergency Dispatch [Online]</span>
               <span>•</span>
+              <span>🐳 Dockerized GNN CVE Vulnerability API [Render]</span>
+              <span>•</span>
               <span>📄 3x IEEE Research Publications [Verified]</span>
               <span>•</span>
-              <span>⚡ EV Charging Analytics Dashboard [Streamlit GIS]</span>
-              <span>•</span>
-              <span>🏆 Oracle OCI Data Science & GenAI Certified</span>
+              <span>🏆 Oracle OCI GenAI & Azure AI Certified</span>
               <span>•</span>
               <span>📊 TCS iON NQT-IT (Nov 2026): 71.10% • Python 73.81% • Verbal 92.12%</span>
             </div>
