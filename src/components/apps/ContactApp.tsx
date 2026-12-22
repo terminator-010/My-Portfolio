@@ -177,7 +177,7 @@ export const ContactApp = () => {
             </div>
             <div>
               <span className="text-[10px] font-mono text-gray-400 block uppercase">Location</span>
-              <span className="text-xs font-mono text-white">Alappuzha, Kerala / Bengaluru</span>
+              <span className="text-xs font-mono text-white">Alappuzha, Kerala (Open to Relocation)</span>
             </div>
           </div>
         </div>

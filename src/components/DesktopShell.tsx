@@ -342,10 +342,10 @@ export const DesktopShell = () => {
                   <span className="text-gray-400">Vector Store</span>
                   <span className="text-accent-purple font-bold">ChromaDB [ACTIVE]</span>
                 </div>
-                <div className="flex items-center justify-between gap-2 whitespace-nowrap">
-                  <span className="text-gray-400">Location</span>
-                  <span className="text-white font-bold flex items-center gap-1">
-                    <MapPin size={11} className="text-accent-rose" /> Bengaluru / Kerala
+                <div className="flex items-start justify-between gap-2">
+                  <span className="text-gray-400 shrink-0">Location</span>
+                  <span className="text-white font-bold flex items-center justify-end gap-1 text-right">
+                    <MapPin size={11} className="text-accent-rose shrink-0" /> Alappuzha, Kerala (Open to Relocation)
                   </span>
                 </div>
               </div>
