@@ -89,6 +89,7 @@ export const SkillsApp = () => {
 
             <ul className="space-y-3">
               {[
+                { name: "TCS iON NQT – IT (71.10% | Python: 73.81%)", date: "Nov 2026" },
                 { name: "Oracle OCI Data Science Professional", date: "Oct 2025" },
                 { name: "Oracle OCI Generative AI Professional", date: "Sep 2025" },
                 { name: "Oracle OCI AI Foundations Associate", date: "Oct 2025" },
@@ -175,7 +176,7 @@ export const SkillsApp = () => {
         </motion.div>
 
         {/* Card 5: Education */}
-        <motion.div variants={itemVariants} className="glass-panel p-5 rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900 to-slate-950 flex flex-col justify-between">
+        <motion.div variants={itemVariants} className="glass-panel p-5 rounded-2xl border border-white/10 bg-gradient-to-br from-slate-900 to-slate-950">
           <div className="flex items-center gap-2 mb-3">
             <div className="p-2 rounded-xl bg-white/10 text-white">
               <GraduationCap size={20} />
