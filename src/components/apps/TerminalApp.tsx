@@ -46,6 +46,7 @@ export const TerminalApp = () => {
               <p><span className="text-accent-cyan font-bold">bio</span> - Display engineer profile summary</p>
               <p><span className="text-accent-cyan font-bold">ls projects</span> - List production AI & systems projects</p>
               <p><span className="text-accent-cyan font-bold">list papers</span> - List published IEEE research papers</p>
+              <p><span className="text-accent-cyan font-bold">experience</span> - Display engineering & teaching roles</p>
               <p><span className="text-accent-cyan font-bold">skills</span> - Display tech stack & certifications summary</p>
               <p><span className="text-accent-cyan font-bold">contact</span> - Output direct contact information</p>
               <p><span className="text-accent-cyan font-bold">clear</span> - Clear terminal logs</p>
@@ -77,8 +78,9 @@ export const TerminalApp = () => {
             <div className="text-xs font-mono space-y-1">
               <p className="text-accent-emerald">[1] Guardian Angel AI - Emergency Child Safety (Gemini 2.0 Vision + Supabase)</p>
               <p className="text-accent-purple">[2] Founder AI - Multi-Agent Startup OS (LangGraph + ChromaDB + FastAPI)</p>
-              <p className="text-accent-cyan">[3] EV Charging Station Dashboard (Streamlit + Folium GIS + Plotly)</p>
-              <p className="text-accent-amber">[4] Secure Space - Cloud Surveillance (AWS Kinesis + Raspberry Pi)</p>
+              <p className="text-accent-rose">[3] Autonomous Vulnerability Detection - GNNs & Transformers (PyTorch + 10k+ CVEs)</p>
+              <p className="text-accent-cyan">[4] EV Charging Station Dashboard (Streamlit + Folium GIS + Plotly)</p>
+              <p className="text-accent-amber">[5] Secure Space - Cloud Surveillance (AWS Kinesis + OpenCV + Raspberry Pi)</p>
             </div>
           ),
           type: "output",
@@ -99,12 +101,27 @@ export const TerminalApp = () => {
         });
         break;
 
+      case "experience":
+      case "exp":
+        newLogs.push({
+          output: (
+            <div className="text-xs font-mono text-gray-300 space-y-1.5">
+              <p className="text-accent-emerald font-bold">Software Development & Technical Instructor — NxtWave (Apr 2026 – Aug 2026)</p>
+              <p className="text-gray-400">Code review (Node.js, FastAPI, PostgreSQL), automated testing & evaluation pipelines.</p>
+              <p className="text-accent-purple font-bold pt-1">Graduate Teaching Assistant — Alliance University (Jun 2025 – Apr 2026)</p>
+              <p className="text-gray-400">ML, Deep Learning & Data Structures labs, API integrations & RAG pipelines.</p>
+            </div>
+          ),
+          type: "output",
+        });
+        break;
+
       case "skills":
         newLogs.push({
           output: (
             <div className="text-xs font-mono text-gray-300 space-y-1">
-              <p><span className="text-accent-cyan">AI/ML:</span> LangGraph, Gemini 2.0 Vision, ChromaDB, FastAPI, PyTorch, TensorFlow, Computer Vision</p>
-              <p><span className="text-accent-emerald">Languages:</span> Python, TypeScript, JavaScript, SQL, C/C++</p>
+              <p><span className="text-accent-cyan">AI/ML:</span> LangGraph, Gemini 2.0 Vision, ChromaDB, FastAPI, PyTorch, TensorFlow, OpenCV</p>
+              <p><span className="text-accent-emerald">Languages & Web:</span> Python, TypeScript, JavaScript, SQL, C/C++, Java, WebSockets, CI/CD</p>
               <p><span className="text-accent-amber">Certs:</span> Oracle OCI Data Science, GenAI Professional, Azure AI Fundamentals</p>
               <p><span className="text-accent-purple">TCS NQT-IT:</span> 71.10% (2133.10/3000) | Python: 73.81% | Verbal: 92.12% (Nov 2026)</p>
             </div>

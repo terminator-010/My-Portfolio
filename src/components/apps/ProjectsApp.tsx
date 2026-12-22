@@ -53,6 +53,30 @@ const PROJECTS_DATA: CardDeckItem[] = [
     }
   },
   {
+    id: "vulnerability-detection",
+    title: "Autonomous Vulnerability Detection",
+    subtitle: "GNN + Transformer Code Security",
+    badge: "PyTorch + GNNs",
+    gradient: "from-rose-950/80 via-slate-900/90 to-purple-950/80",
+    description: "Engineered an automated vulnerability analysis pipeline combining Graph Neural Networks and Transformers to parse source-code graphs and detect exploit reachability.",
+    metrics: [
+      "Benchmarked across 10,000+ CVE entries",
+      "Improved baseline detection accuracy by 14%+",
+      "Sub-second decision latency via iterative optimization"
+    ],
+    tags: ["PyTorch", "Python", "Graph Neural Networks", "Transformers", "AST / Code Graphs"],
+    githubUrl: "https://github.com/terminator-010",
+    architectureDetails: {
+      overview: "Parses source code into AST/control-flow graphs and feeds them into a hybrid GNN + Transformer pipeline to score exploit reachability and prioritize vulnerabilities.",
+      highlights: [
+        "Source-code graph parsing for exploit reachability analysis",
+        "14%+ accuracy improvement over baseline across 10,000+ CVEs",
+        "Optimized inference pipeline maintaining sub-second decision latency"
+      ],
+      techStack: "Python → Source Code Graph Parser → PyTorch GNN + Transformer → Risk Prioritizer"
+    }
+  },
+  {
     id: "ev-charging-dashboard",
     title: "EV Charging Station Dashboard",
     subtitle: "Geospatial Analytics Engine",

@@ -70,7 +70,7 @@ export const CommandPalette = ({ isOpen, onClose, onSelectApp }: CommandPaletteP
       id: "app-skills",
       category: "Applications",
       title: "Skills.app",
-      subtitle: "Browse AI/ML stack, Cloud certifications (OCI, Azure), TCS iON NQT-IT (71.10%), & Education",
+      subtitle: "Browse AI/ML stack, Experience, Cloud certs (OCI, Azure), TCS iON NQT-IT (71.10%), & Education",
       icon: <Cpu size={16} className="text-accent-emerald" />,
       action: () => {
         onSelectApp("skills");
@@ -120,6 +120,18 @@ export const CommandPalette = ({ isOpen, onClose, onSelectApp }: CommandPaletteP
       icon: <ExternalLink size={16} className="text-accent-purple" />,
       action: () => {
         window.open("https://founder-ai-one.vercel.app/", "_blank");
+        onClose();
+      },
+    },
+
+    {
+      id: "proj-vuln",
+      category: "Projects",
+      title: "Autonomous Vulnerability Detection",
+      subtitle: "GNN + Transformer source-code vulnerability pipeline (10k+ CVEs)",
+      icon: <ExternalLink size={16} className="text-accent-rose" />,
+      action: () => {
+        onSelectApp("projects");
         onClose();
       },
     },

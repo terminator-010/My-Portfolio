@@ -23,6 +23,7 @@ export const ContactApp = () => {
 
   // Verified Target Email
   const TARGET_EMAIL = "arifmuhammedsdv@gmail.com";
+  const web3FormsKey = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY || "e20b332b-fa41-4770-8b43-98ec8d067c29";
 
   // Fetch verified GitHub user profile
   const handleVerifyGithub = async (e?: React.FormEvent) => {
@@ -71,51 +72,61 @@ export const ContactApp = () => {
 
     try {
       // 1. Primary Dispatch Engine: FormSubmit API Endpoint
-      const formData = new FormData();
-      formData.append("name", formState.name);
-      formData.append("email", formState.email);
-      formData.append("message", `${formState.message}\n\n--- Auth Status: ${githubUser ? `GitHub Verified (@${githubUser.username} - ${githubUser.html_url})` : "Direct Visitor"} ---`);
-      formData.append("_subject", `New Portfolio Inquiry from ${formState.name} ${githubUser ? "[GitHub Verified]" : ""}`);
-      formData.append("_template", "table");
-      formData.append("_captcha", "false");
+      let formSubmitSuccess = false;
+      let needsActivation = false;
 
-      const response = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+      try {
+        const formData = new FormData();
+        formData.append("name", formState.name);
+        formData.append("email", formState.email);
+        formData.append("message", `${formState.message}\n\n--- Auth Status: ${githubUser ? `GitHub Verified (@${githubUser.username} - ${githubUser.html_url})` : "Direct Visitor"} ---`);
+        formData.append("_subject", `New Portfolio Inquiry from ${formState.name} ${githubUser ? "[GitHub Verified]" : ""}`);
+        formData.append("_template", "table");
+        formData.append("_captcha", "false");
+
+        const response = await fetch(`https://formsubmit.co/ajax/${TARGET_EMAIL}`, {
+          method: "POST",
+          headers: { Accept: "application/json" },
+          body: formData,
+        });
+
+        const data = await response.json().catch(() => ({}));
+        if (typeof data.message === "string" && data.message.toLowerCase().includes("activation")) {
+          needsActivation = true;
+        }
+        formSubmitSuccess = response.ok && (data.success === true || data.success === "true");
+      } catch {
+        formSubmitSuccess = false;
+      }
+
+      if (formSubmitSuccess) {
+        setIsSent(true);
+        if (needsActivation) setActivationNotice(true);
+        return;
+      }
+
+      // 2. Backup Dispatch: Web3Forms Endpoint
+      const backupRes = await fetch("https://api.web3forms.com/submit", {
         method: "POST",
-        headers: {
-          "Accept": "application/json"
-        },
-        body: formData,
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          access_key: web3FormsKey,
+          subject: `Portfolio Inquiry from ${formState.name} ${githubUser ? "[GitHub Verified]" : ""}`,
+          name: formState.name,
+          email: formState.email,
+          message: `${formState.message}\n\n--- Auth Status: ${githubUser ? `GitHub Verified (@${githubUser.username} - ${githubUser.html_url})` : "Direct Visitor"} ---`,
+        }),
       });
 
-      const data = await response.json();
-      if (response.ok || data.success === "true" || data.success === true) {
+      const backupData = await backupRes.json().catch(() => ({}));
+      if (backupRes.ok && backupData.success) {
         setIsSent(true);
-        if (data.message && data.message.includes("activation")) {
-          setActivationNotice(true);
-        }
+        if (needsActivation) setActivationNotice(true);
       } else {
-        // Backup Dispatch: Web3Forms Endpoint
-        const backupRes = await fetch("https://api.web3forms.com/submit", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            access_key: "e20b332b-fa41-4770-8b43-98ec8d067c29",
-            subject: `Portfolio Inquiry from ${formState.name}`,
-            name: formState.name,
-            email: formState.email,
-            message: formState.message,
-          }),
-        });
-        if (backupRes.ok) {
-          setIsSent(true);
-        } else {
-          // Display success state with mailto fallback option
-          setIsSent(true);
-        }
+        setErrorMessage("Automatic delivery failed. Please use the direct email link below.");
       }
     } catch {
-      // Fallback display
-      setIsSent(true);
+      setErrorMessage("Network error while sending. Please use the direct email link below.");
     } finally {
       setIsSubmitting(false);
     }
@@ -363,8 +374,14 @@ export const ContactApp = () => {
             </div>
 
             {errorMessage && (
-              <div className="text-[11px] font-mono text-red-400 bg-red-950/40 p-2 rounded border border-red-800/40">
-                {errorMessage}
+              <div className="text-[11px] font-mono text-red-400 bg-red-950/40 p-2.5 rounded border border-red-800/40 flex flex-col gap-1.5">
+                <span>{errorMessage}</span>
+                <a
+                  href={`mailto:${TARGET_EMAIL}?subject=Portfolio Message from ${encodeURIComponent(formState.name || "Visitor")}&body=${encodeURIComponent(formState.message)}`}
+                  className="text-accent-cyan underline inline-flex items-center gap-1 w-fit"
+                >
+                  <Mail size={12} /> Open Mail Client Directly
+                </a>
               </div>
             )}
 

@@ -1,5 +1,5 @@
 import { motion } from "framer-motion";
-import { Brain, Cpu, Database, ShieldCheck, GraduationCap, Code2, Award } from "lucide-react";
+import { Brain, Cpu, Database, ShieldCheck, GraduationCap, Code2, Award, Briefcase } from "lucide-react";
 
 export const SkillsApp = () => {
   const containerVariants = {
@@ -66,7 +66,7 @@ export const SkillsApp = () => {
               { name: "ChromaDB", desc: "Vector DB & RAG" },
               { name: "PyTorch", desc: "Deep Learning" },
               { name: "TensorFlow", desc: "Neural Networks" },
-              { name: "Computer Vision", desc: "Object & Face Detect" },
+              { name: "Computer Vision", desc: "OpenCV & Face Detect" },
               { name: "Streamlit", desc: "Interactive AI UIs" },
             ].map((skill, i) => (
               <div key={i} className="p-2.5 rounded-xl bg-black/40 border border-white/10 hover:border-accent-cyan/40 transition-colors">
@@ -119,7 +119,7 @@ export const SkillsApp = () => {
             <div>
               <span className="text-[11px] font-mono text-gray-400 block mb-1">Languages:</span>
               <div className="flex flex-wrap gap-1.5">
-                {["Python", "TypeScript", "JavaScript", "SQL", "C/C++"].map((lang, i) => (
+                {["Python", "TypeScript", "JavaScript", "SQL", "C/C++", "Java"].map((lang, i) => (
                   <span key={i} className="px-2.5 py-1 rounded bg-black/40 border border-white/10 text-xs font-mono text-accent-emerald font-semibold">
                     {lang}
                   </span>
@@ -130,7 +130,7 @@ export const SkillsApp = () => {
             <div>
               <span className="text-[11px] font-mono text-gray-400 block mb-1">Web & Full Stack:</span>
               <div className="flex flex-wrap gap-1.5">
-                {["React.js", "Node.js", "Express.js", "Tailwind CSS", "REST APIs"].map((web, i) => (
+                {["React.js", "Node.js", "Express.js", "WebSockets", "Tailwind CSS", "REST APIs"].map((web, i) => (
                   <span key={i} className="px-2.5 py-1 rounded bg-black/40 border border-white/10 text-xs font-mono text-gray-300">
                     {web}
                   </span>
@@ -153,7 +153,7 @@ export const SkillsApp = () => {
             <div>
               <span className="text-[11px] font-mono text-gray-400 block mb-1">Cloud Platforms & DB:</span>
               <div className="flex flex-wrap gap-1.5">
-                {["Oracle Cloud (OCI)", "Azure", "AWS (Kinesis)", "Supabase", "PostgreSQL"].map((db, i) => (
+                {["Oracle Cloud (OCI)", "Azure", "AWS (Kinesis, S3)", "Supabase", "PostgreSQL"].map((db, i) => (
                   <span key={i} className="px-2.5 py-1 rounded bg-black/40 border border-white/10 text-xs font-mono text-accent-purple">
                     {db}
                   </span>
@@ -164,7 +164,7 @@ export const SkillsApp = () => {
             <div>
               <span className="text-[11px] font-mono text-gray-400 block mb-1">GIS & Tools:</span>
               <div className="flex flex-wrap gap-1.5">
-                {["Docker", "Git", "GitHub", "Leaflet GIS", "Folium", "Plotly"].map((tool, i) => (
+                {["Docker", "CI/CD", "Git", "GitHub", "Unit Testing", "Agile/Scrum", "Leaflet GIS", "Folium", "Plotly"].map((tool, i) => (
                   <span key={i} className="px-2.5 py-1 rounded bg-black/40 border border-white/10 text-xs font-mono text-gray-300">
                     {tool}
                   </span>
@@ -198,6 +198,58 @@ export const SkillsApp = () => {
                 <span className="text-gray-400 font-mono">CGPA: 6.78</span>
               </div>
               <p className="text-xs text-gray-400 font-sans">Amal Jyothi College, APJ Abdul Kalam Technological Univ (2019–2023)</p>
+            </div>
+          </div>
+        </motion.div>
+
+        {/* Card 5b: Experience */}
+        <motion.div
+          variants={itemVariants}
+          className="md:col-span-3 glass-panel p-5 rounded-2xl border border-accent-emerald/30 bg-gradient-to-br from-emerald-950/20 via-surface/80 to-slate-900/60"
+        >
+          <div className="flex items-center gap-2.5 mb-4 pb-3 border-b border-white/10">
+            <div className="p-2 rounded-xl bg-accent-emerald/10 border border-accent-emerald/30 text-accent-emerald">
+              <Briefcase size={20} />
+            </div>
+            <div>
+              <h3 className="text-lg font-bold text-white">Engineering & Teaching Experience</h3>
+              <p className="text-[11px] font-mono text-gray-400">
+                Full-stack code review, automated testing, and applied AI mentorship.
+              </p>
+            </div>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="p-4 rounded-xl bg-black/40 border border-white/10 space-y-2">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <h4 className="text-sm font-bold text-white">Software Development & Technical Instructor</h4>
+                  <p className="text-xs font-mono text-accent-emerald">NxtWave Disruptive Technologies • Remote / Hyderabad</p>
+                </div>
+                <span className="text-[10px] font-mono text-accent-cyan bg-accent-cyan/10 px-2 py-0.5 rounded border border-accent-cyan/30 whitespace-nowrap">
+                  Apr 2026 – Aug 2026
+                </span>
+              </div>
+              <ul className="text-xs text-gray-300 space-y-1 list-disc list-inside font-sans">
+                <li>Reviewed and debugged Node.js, Express.js, FastAPI, and PostgreSQL/SQL codebases, enforcing Git workflows and clean architecture.</li>
+                <li>Built automated testing scripts and evaluation pipelines for correctness, edge cases, and runtime efficiency.</li>
+              </ul>
+            </div>
+
+            <div className="p-4 rounded-xl bg-black/40 border border-white/10 space-y-2">
+              <div className="flex items-start justify-between gap-2">
+                <div>
+                  <h4 className="text-sm font-bold text-white">Graduate Teaching Assistant — AI & Data Systems</h4>
+                  <p className="text-xs font-mono text-accent-purple">Alliance University • Bengaluru, India</p>
+                </div>
+                <span className="text-[10px] font-mono text-gray-300 bg-white/10 px-2 py-0.5 rounded border border-white/10 whitespace-nowrap">
+                  Jun 2025 – Apr 2026
+                </span>
+              </div>
+              <ul className="text-xs text-gray-300 space-y-1 list-disc list-inside font-sans">
+                <li>Facilitated ML, Deep Learning, and Advanced Data Structures labs; debugged student implementations and authored problem sets.</li>
+                <li>Guided students through deploying applied AI projects, API integrations, and RAG pipelines.</li>
+              </ul>
             </div>
           </div>
         </motion.div>

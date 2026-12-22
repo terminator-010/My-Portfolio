@@ -199,25 +199,25 @@ export const DesktopShell = () => {
       <div className="crt-overlay" />
 
       {/* TOP SYSTEM STATUS BAR */}
-      <div className="h-8 glass-topbar fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 text-xs font-mono text-gray-300">
+      <div className="h-9 bg-black/80 backdrop-blur-xl border-b border-white/10 fixed top-0 left-0 right-0 z-50 flex items-center justify-between px-4 text-xs font-mono text-gray-300 whitespace-nowrap">
         {/* Left Side: OS & Active Window Info */}
-        <div className="flex items-center gap-4">
-          <div className="flex items-center gap-2 font-bold text-white">
+        <div className="flex items-center gap-3 min-w-0">
+          <div className="flex items-center gap-2 font-bold text-white shrink-0">
             <Sparkles size={14} className="text-accent-cyan animate-pulse" />
             <span className="tracking-wider">ARIF OS</span>
           </div>
-          <span className="text-gray-600">|</span>
-          <span className="text-accent-cyan font-semibold">
+          <span className="text-gray-600 shrink-0">|</span>
+          <span className="text-accent-cyan font-semibold truncate">
             {activeWindow ? activeWindow.title : "Desktop Workspace"}
           </span>
-          <div className="hidden md:flex items-center gap-2 text-[11px] text-gray-400">
+          <div className="hidden lg:flex items-center gap-2 text-[11px] text-gray-400 shrink-0">
             <span className="w-1.5 h-1.5 rounded-full bg-accent-emerald" />
             <span>M.Tech AI & Data Science</span>
           </div>
         </div>
 
         {/* Right Side: Command Search, Telemetry, & Clock */}
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2.5 shrink-0">
           <button
             onClick={() => setIsCommandPaletteOpen(true)}
             className="flex items-center gap-2 px-2.5 py-1 rounded bg-white/10 hover:bg-white/20 text-gray-200 text-[11px] font-mono border border-white/10 transition-colors"
@@ -266,10 +266,10 @@ export const DesktopShell = () => {
       </div>
 
       {/* MAIN DESKTOP CANVAS WITH MULTI-WIDGET DASHBOARD */}
-      <div className="w-full h-full pt-10 pb-16 px-4 md:px-8 overflow-y-auto relative z-10">
+      <div className="w-full h-full pt-12 pb-24 px-4 md:px-8 overflow-y-auto relative z-10">
         
         {/* DESKTOP WIDGETS GRID */}
-        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-4 pt-2">
+        <div className="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 pt-2">
           
           {/* Widget 1: Profile & Hero Banner */}
           <motion.div
@@ -330,19 +330,19 @@ export const DesktopShell = () => {
               </div>
 
               <div className="space-y-2 text-xs font-mono">
-                <div className="flex items-center justify-between border-b border-white/5 pb-1.5">
+                <div className="flex items-center justify-between gap-2 border-b border-white/5 pb-1.5 whitespace-nowrap">
                   <span className="text-gray-400">Agent DAG</span>
                   <span className="text-accent-emerald font-bold">LangGraph [ONLINE]</span>
                 </div>
-                <div className="flex items-center justify-between border-b border-white/5 pb-1.5">
+                <div className="flex items-center justify-between gap-2 border-b border-white/5 pb-1.5 whitespace-nowrap">
                   <span className="text-gray-400">Vision Model</span>
                   <span className="text-accent-cyan font-bold">Gemini 2.0 [READY]</span>
                 </div>
-                <div className="flex items-center justify-between border-b border-white/5 pb-1.5">
+                <div className="flex items-center justify-between gap-2 border-b border-white/5 pb-1.5 whitespace-nowrap">
                   <span className="text-gray-400">Vector Store</span>
                   <span className="text-accent-purple font-bold">ChromaDB [ACTIVE]</span>
                 </div>
-                <div className="flex items-center justify-between">
+                <div className="flex items-center justify-between gap-2 whitespace-nowrap">
                   <span className="text-gray-400">Location</span>
                   <span className="text-white font-bold flex items-center gap-1">
                     <MapPin size={11} className="text-accent-rose" /> Bengaluru / Kerala
